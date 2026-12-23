@@ -1,6 +1,6 @@
 // Guarda la app en el dispositivo para que abra sin internet.
-const CACHE = 'finanzas-v7';
-const ARCHIVOS = ['./', 'index.html', 'styles.css', 'app.js', 'extras.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'finanzas-v8';
+const ARCHIVOS = ['./', 'index.html', 'styles.css', 'app.js', 'extras.js', 'sync.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

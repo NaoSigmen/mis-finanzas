@@ -23,8 +23,10 @@ function cargar() {
   }
 }
 function guardar() {
+  estampar(JSON.parse(localStorage.getItem(CLAVE) || '{}'), datos, vacios());
   localStorage.setItem(CLAVE, JSON.stringify(datos));
   pintar();
+  programarSync();
 }
 
 // ---------- utilidades ----------
@@ -282,6 +284,7 @@ const VISTAS = {
         <div class="par"><div><span>↑ Ingresos del mes</span><b>${dinero(ingresos)}</b></div><div><span>↓ Gastos del mes</span><b>${dinero(gastado)}</b></div></div>
       </section>
       ${nuevo ? '<button class="suave ancho" data-accion="ejemplo">✨ Ver cómo se ve con un ejemplo</button>' : ''}
+      ${avisoCuenta()}
       ${seccionRapidos()}
       ${plegable('cuenta',
         `<em style="--tono:#6d4aff">🧮</em><span class="nombre"><b>¿Cómo sale esa cuenta?</b><small>Tus ahorros no se tocan</small></span>`,
@@ -757,7 +760,11 @@ $('dBorrar').onclick = () => {
   }
 };
 $('dCancelar').onclick = () => $('dialogo').close();
-$('btnAjustes').onclick = formAjustes;
+$('btnAjustes').onclick = () => {
+  formAjustes();
+  $('dCampos').insertAdjacentHTML('afterbegin', '<button type="button" class="suave ancho" id="irCuenta">☁️ Sincronización y cuenta</button>');
+  $('irCuenta').onclick = () => { $('dialogo').close(); abrirCuenta(); };
+};
 $('btnNuevo').onclick = () => {
   if (tab === 'ahorros') formAhorro();
   else if (tab === 'tarjetas') formTarjeta();
@@ -817,3 +824,4 @@ $('vista').onclick = e => {
 pintar();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 navigator.storage?.persist?.(); // pide que el sistema no borre los datos
+programarSync(500);

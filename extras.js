@@ -256,6 +256,7 @@ function guardarAjustes(v) {
 }
 
 const EXTRAS = {
+  cuentaNube: () => abrirCuenta(),
   ingreso: () => formMovimiento(null, 'ingreso'),
   rapido: ref => formRapido(RAPIDOS()[ref]),
   nuevoRapido: () => formNuevoRapido(),
