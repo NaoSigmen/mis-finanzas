@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mis Finanzas</title>
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Finanzas">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="titulo">Resumen</h1>
+    <button id="btnAjustes" class="secundario">Ajustes</button>
+  </header>
+
+  <main id="vista"></main>
+
+  <button id="btnNuevo" aria-label="Agregar">+</button>
+
+  <nav>
+    <button data-tab="resumen"><i>🏠</i>Inicio</button>
+    <button data-tab="movimientos"><i>🔁</i>Historial</button>
+    <button data-tab="ahorros"><i>🐷</i>Ahorros</button>
+    <button data-tab="tarjetas"><i>💳</i>Cuentas</button>
+    <button data-tab="debo"><i>📤</i>Debo</button>
+    <button data-tab="medeben"><i>📥</i>Me deben</button>
+  </nav>
+
+  <dialog id="dialogo">
+    <form id="formulario">
+      <h2 id="dTitulo"></h2>
+      <div id="dCampos"></div>
+      <p id="dError" role="alert"></p>
+      <div class="acciones">
+        <button type="button" id="dBorrar" class="peligro">Borrar</button>
+        <span></span>
+        <button type="button" id="dCancelar" class="secundario">Cancelar</button>
+        <button type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="extras.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
